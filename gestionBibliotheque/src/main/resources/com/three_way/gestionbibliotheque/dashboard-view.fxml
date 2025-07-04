@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.collections.FXCollections?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<?import java.lang.String?>
+<AnchorPane xmlns="http://javafx.com/javafx/23.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.three_way.gestionbibliotheque.controller.DashboardViewController"
+            prefHeight="700.0" prefWidth="1000.0">
+
+    <children>
+        <BorderPane AnchorPane.topAnchor="0.0" AnchorPane.leftAnchor="0.0"
+                    AnchorPane.rightAnchor="0.0" AnchorPane.bottomAnchor="0.0">
+
+            <!-- Top bar -->
+            <top>
+                <HBox alignment="CENTER_LEFT" spacing="10" style="-fx-background-color: #2c3e50;">
+                    <children>
+                        <Button text="Profil">
+                            <graphic>
+                                <ImageView fitHeight="16.0" fitWidth="16.0">
+                                    <image>
+                                        <Image url="@image/userIcon.png"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </Button>
+                        <Button text="livres">
+                            <graphic>
+                                <ImageView fitHeight="16.0" fitWidth="16.0">
+                                    <image>
+                                        <Image url="@image/ouvrageIcon.jpg"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </Button>
+
+                        <Button text="Aide">
+                            <graphic>
+                                <ImageView fitHeight="16.0" fitWidth="16.0">
+                                    <image>
+                                        <Image url="@image/aideIcon1.png"/>
+                                    </image>
+                                </ImageView>
+                            </graphic>
+                        </Button>
+                        <TextField fx:id="searchField" prefWidth="200.0" promptText="🔍 Recherche..." />
+                    </children>
+                    <padding>
+                        <Insets top="10.0" bottom="10.0" left="10.0"/>
+                    </padding>
+                </HBox>
+            </top>
+
+            <!-- Left sidebar -->
+            <left>
+                <VBox prefWidth="250.0" spacing="10.0" style="-fx-background-color: #34495e;">
+                    <children>
+                        <Label text="Navigation" style="-fx-text-fill: white; -fx-font-size: 16px;"/>
+
+                        <!-- Fichier -->
+                        <MenuButton text="Fichier" style="-fx-pref-width: 220;">
+                            <items>
+                                <MenuItem text="Exporter base"/>
+                                <MenuItem text="Importer données"/>
+                                <MenuItem text="Déconnexion"/>
+                            </items>
+                        </MenuButton>
+
+                        <!-- Utilisateur -->
+                        <ComboBox fx:id="utilisateurComboBox" promptText="Utilisateurs" style="-fx-pref-width: 220;">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Ajouter membre"/>
+                                    <String fx:value="Lister membres"/>
+                                    <String fx:value="Gérer comptes"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+
+                        <!-- Bibliothèque -->
+                        <ComboBox fx:id="bibliothequeComboBox" promptText="Bibliothèque" style="-fx-pref-width: 220;">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Gérer livres"/>
+                                    <String fx:value="Gérer catégories"/>
+                                    <String fx:value="Exemplaires Stocks"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+
+                        <!-- Documents & Rapports -->
+                        <ComboBox fx:id="documentComboBox" promptText="Documents / Rapports" style="-fx-pref-width: 220;">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Ajouter rapport"/>
+                                    <String fx:value="Lister documents"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+
+                        <!-- Emprunts & Réservations -->
+                        <ComboBox fx:id="empruntComboBox" promptText="Emprunts / Réservations" style="-fx-pref-width: 220;">
+                            <items>
+                                <FXCollections fx:factory="observableArrayList">
+                                    <String fx:value="Nouvel emprunt"/>
+                                    <String fx:value="Nouvelle réservation"/>
+                                    <String fx:value="Historique emprunts"/>
+                                </FXCollections>
+                            </items>
+                        </ComboBox>
+
+                        <!-- Pénalités -->
+                        <MenuButton text="Pénalités" style="-fx-pref-width: 220;">
+                            <items>
+                                <MenuItem text="Amendes"/>
+                                <MenuItem text="Retards"/>
+                            </items>
+                        </MenuButton>
+
+                        <!-- Statistiques -->
+                        <MenuButton text="Statistiques" style="-fx-pref-width: 220;">
+                            <items>
+                                <MenuItem text="Livres empruntés"/>
+                                <MenuItem text="Utilisateurs actifs"/>
+                            </items>
+                        </MenuButton>
+
+                        <!-- Paramètres -->
+                        <MenuButton text="Paramètres" style="-fx-pref-width: 220;">
+                            <items>
+                                <MenuItem text="Profil"/>
+                                <MenuItem text="Modifier mot de passe"/>
+                            </items>
+                        </MenuButton>
+
+                        <!-- Quitter -->
+                        <MenuButton text="Quitter" style="-fx-pref-width: 220;">
+                            <items>
+                                <MenuItem text="Fermer"/>
+                            </items>
+                        </MenuButton>
+
+                    </children>
+                    <padding>
+                        <Insets left="15.0" top="15.0"/>
+                    </padding>
+                </VBox>
+            </left>
+
+            <!-- Zone centrale -->
+            <center>
+                <StackPane fx:id="mainContentPane" style="-fx-background-color: #ecf0f1;" BorderPane.alignment="CENTER"/>
+            </center>
+        </BorderPane>
+    </children>
+</AnchorPane>

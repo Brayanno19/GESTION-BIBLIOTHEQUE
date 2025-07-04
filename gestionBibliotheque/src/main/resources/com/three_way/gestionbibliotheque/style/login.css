@@ -1,0 +1,59 @@
+/* Fond avec image adaptée à la taille de la fenêtre */
+.background {
+    -fx-background-image: url("../image/Bibliotheque_003.jpg");
+    -fx-background-size: cover;
+    -fx-background-position: center center;
+    -fx-background-repeat: no-repeat;
+}
+
+/* Carte de connexion */
+.login_card {
+    -fx-background-color: rgba(255,255,255,0.92);
+    -fx-background-radius: 20px;
+    -fx-padding: 30px;
+    -fx-border-color: #964300;
+    -fx-border-width: 2px;
+    -fx-effect: dropshadow(three-pass-box, rgba(0,0,0,0.18), 10, 0, 0, 6);
+}
+
+/* Titre */
+.login_title {
+    -fx-font-size: 28px;
+    -fx-text-fill: #003366;
+    -fx-font-weight: bold;
+}
+
+/* Champs texte */
+.text-field,
+.password-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #cccccc;
+    -fx-border-radius: 10px;
+    -fx-background-radius: 10px;
+    -fx-padding: 10;
+    -fx-font-size: 14px;
+}
+
+/* Boutons */
+.button {
+    -fx-background-color: linear-gradient(to right, #2a5298, #1e3c72);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-font-size: 16px;
+    -fx-background-radius: 10px;
+    -fx-cursor: hand;
+    -fx-padding: 8 30 8 30;
+}
+.button:hover {
+    -fx-background-color: linear-gradient(to right, #1e3c72, #2a5298);
+}
+
+/* Hyperliens */
+.hyperlink {
+    -fx-text-fill: #2a5298;
+    -fx-font-size: 14px;
+    -fx-underline: true;
+}
+.hyperlink:hover {
+    -fx-text-fill: #1e3c72;
+}

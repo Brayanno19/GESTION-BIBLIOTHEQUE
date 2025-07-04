@@ -1,0 +1,40 @@
+/* Couleurs et polices de base */
+.root {
+    -fx-background-color: #f0f8ff; /* Couleur de fond douce */
+    -fx-font-family: "Arial", sans-serif;
+}
+
+.label-title {
+    -fx-font-size: 24px; /* Taille de police pour le titre */
+    -fx-font-weight: bold; /* Gras */
+    -fx-text-fill: #2e4c6d; /* Couleur du texte */
+    -fx-padding: 10; /* Espacement autour du texte */
+}
+
+.text-field, .text-area, .combo-box {
+    -fx-background-color: #ffffff; /* Fond blanc */
+    -fx-border-color: #2e4c6d; /* Bordure couleur principale */
+    -fx-border-radius: 5; /* Coins arrondis */
+    -fx-padding: 10; /* Espacement interne */
+    -fx-font-size: 14px; /* Taille de police */
+}
+
+.text-field:focused, .text-area:focused, .combo-box:focused {
+    -fx-border-color: #007acc; /* Couleur de bordure lors du focus */
+}
+
+.button {
+    -fx-background-color: #007acc; /* Couleur de fond des boutons */
+    -fx-text-fill: white; /* Couleur du texte des boutons */
+    -fx-font-size: 14px; /* Taille de police des boutons */
+    -fx-padding: 10 20; /* Espacement interne des boutons */
+    -fx-background-radius: 5; /* Coins arrondis */
+}
+
+.button:hover {
+    -fx-background-color: #005f99; /* Couleur de fond au survol */
+}
+
+.hbox {
+    -fx-alignment: center; /* Alignement au centre des boutons */
+}

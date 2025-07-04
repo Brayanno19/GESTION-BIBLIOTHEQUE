@@ -1,0 +1,43 @@
+/* fichier gererLivre.css */
+
+.labelText {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333; /* Couleur du texte */
+}
+
+.button {
+    -fx-background-color: #007bff; /* Couleur de fond des boutons */
+    -fx-text-fill: white; /* Couleur du texte des boutons */
+    -fx-padding: 10px 20px; /* Espacement interne */
+    -fx-font-size: 14px; /* Taille de police des boutons */
+    -fx-border-radius: 5px; /* Bords arrondis */
+    -fx-background-radius: 5px; /* Bords arrondis */
+}
+
+.button:hover {
+    -fx-background-color: #0056b3; /* Couleur de fond au survol */
+}
+
+.table-view {
+    -fx-border-color: #f0c3c3; /* Couleur de bordure de la table */
+    -fx-border-width: 1px; /* Épaisseur de la bordure */
+}
+
+.table-column {
+    -fx-font-size: 14px; /* Taille de police des colonnes de la table */
+}
+
+.table-view .table-header {
+    -fx-background-color: #f1f1f1; /* Couleur d'arrière-plan de l'en-tête de la table */
+    -fx-font-weight: bold; /* Texte en gras pour l'en-tête */
+    -fx-text-shadow:0 0 3px #76b3f4
+}
+
+.table-view .table-row {
+    -fx-background-color: white; /* Couleur d'arrière-plan des lignes */
+}
+
+.table-view .table-row:hover {
+    -fx-background-color: #f1d8d8; /* Couleur d'arrière-plan au survol d'une ligne */
+}

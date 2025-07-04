@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx/24.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.three_way.gestionbibliotheque.controller.LoginViewController"
+            stylesheets="@style/login.css"
+            styleClass="background"
+            prefHeight="600.0" prefWidth="800.0">
+
+    <children>
+        <VBox alignment="CENTER" spacing="20"
+              AnchorPane.topAnchor="100.0"
+              AnchorPane.bottomAnchor="100.0"
+              AnchorPane.leftAnchor="200.0"
+              AnchorPane.rightAnchor="200.0"
+              styleClass="login_card">
+            <padding>
+                <Insets top="30" bottom="30" left="30" right="30"/>
+            </padding>
+            <children>
+                <!-- Titre -->
+                <Label fx:id="titleViewId" text="CONNEXION" styleClass="login_title" />
+
+                <!-- Champ Login -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <ImageView fitWidth="20" fitHeight="20">
+                        <image>
+                            <Image url="@image/logo1.png"/>
+                        </image>
+                    </ImageView>
+                    <TextField fx:id="textFieldName" promptText="Nom d'utilisateur ou email" maxWidth="300"/>
+                </HBox>
+
+                <!-- Champ Mot de passe -->
+                <HBox alignment="CENTER_LEFT" spacing="10">
+                    <ImageView fitWidth="20" fitHeight="20">
+                        <image>
+                            <Image url="@image/logo2.png"/>
+                        </image>
+                    </ImageView>
+                    <StackPane>
+                        <children>
+                            <PasswordField fx:id="passwordField" promptText="Mot de passe" maxWidth="300"/>
+                            <TextField fx:id="passwordVisibleField" promptText="Mot de passe"
+                                       visible="false" managed="false" maxWidth="300"/>
+                        </children>
+                    </StackPane>
+                    <Button fx:id="actionPasswordVisibilityButton" text="👁" onAction="#actionPasswordVisibility"/>
+                </HBox>
+
+                <!-- Bouton Connexion -->
+                <Button text="SOUMETTRE" onAction="#fonctionLogin"/>
+
+                <!-- Lien vers inscription -->
+                <Hyperlink text="Je n'ai pas de compte" onAction="#gotoRegister"/>
+            </children>
+        </VBox>
+    </children>
+</AnchorPane>

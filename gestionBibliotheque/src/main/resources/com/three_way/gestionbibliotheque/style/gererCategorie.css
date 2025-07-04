@@ -1,0 +1,50 @@
+/* styles.css */
+
+.vbox-container {
+    -fx-background-color: #f4f4f4; /* Couleur de fond */
+    -fx-padding: 20; /* Espacement interne */
+}
+
+.title-label {
+    -fx-font-size: 24px; /* Taille de la police */
+    -fx-font-weight: bold; /* Gras */
+    -fx-text-fill: #ef4a4a; /* Couleur du texte */
+    -fx-alignment: center; /* Centrer le texte */
+    -fx-text-shadow:1px 1px 4px #76b3f4
+}
+
+.button-container {
+    -fx-alignment: center; /* Centrer les boutons */
+}
+
+.action-button {
+    -fx-background-color: #007bff; /* Couleur de fond des boutons */
+    -fx-text-fill: white; /* Couleur du texte des boutons */
+    -fx-padding: 10 20; /* Espacement interne des boutons */
+    -fx-font-size: 14px; /* Taille de la police des boutons */
+    -fx-border-radius: 5; /* Coins arrondis */
+    -fx-background-radius: 5; /* Coins arrondis */
+}
+
+.action-button:hover {
+    -fx-background-color: #0056b3; /* Couleur au survol */
+}
+
+.table-column {
+    -fx-font-size: 14px; /* Taille de police des colonnes de la table */
+}
+
+.table-view {
+    -fx-border-color: #ccc; /* Bordure de la table */
+    -fx-border-width: 1; /* Épaisseur de la bordure */
+}
+
+.table-view .column-header {
+    -fx-background-color: #007bff; /* Couleur d'en-tête */
+    -fx-text-fill: white; /* Couleur du texte d'en-tête */
+    -fx-text-shadow:0 0 3px #76b3f4
+}
+
+.table-view .cell {
+    -fx-padding: 10; /* Espacement interne des cellules */
+}

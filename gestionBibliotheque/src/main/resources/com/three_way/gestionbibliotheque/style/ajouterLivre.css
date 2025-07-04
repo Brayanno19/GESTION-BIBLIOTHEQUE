@@ -1,0 +1,59 @@
+/* Style général pour le VBox */
+.vbox {
+    -fx-background-color: #f4f4f4;
+    -fx-border-color: #ccc;
+    -fx-border-radius: 10;
+    -fx-padding: 20;
+}
+
+/* Style pour les Labels */
+.label {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+}
+
+/* Style pour les TextFields */
+.text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #ccc;
+    -fx-border-radius: 5;
+    -fx-padding: 10;
+}
+
+/* Style pour les TextArea */
+.text-area {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #ccc;
+    -fx-border-radius: 5;
+    -fx-padding: 10;
+}
+
+/* Style pour les ComboBox */
+.combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #ccc;
+    -fx-border-radius: 5;
+}
+
+/* Style pour les Buttons */
+.button {
+    -fx-background-color: #5cb85c; /* Couleur verte */
+    -fx-text-fill: white; /* Texte blanc */
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-border-radius: 5;
+}
+
+.button:hover {
+    -fx-background-color: #4cae4c; /* Couleur verte foncée au survol */
+}
+
+.button:pressed {
+    -fx-background-color: #449d44; /* Couleur verte encore plus foncée quand pressé */
+}
+
+/* Style pour HBox */
+.hbox {
+    -fx-alignment: center;
+}
