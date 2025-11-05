@@ -3,7 +3,9 @@ package com.three_way.gestionbibliotheque.controller;
 import com.three_way.gestionbibliotheque.models.entiteService.GererLivreServiceDAO;
 import com.three_way.gestionbibliotheque.models.entites.Livres;
 import com.three_way.gestionbibliotheque.utils.AlertHelper;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -36,7 +38,7 @@ public class ModifierLivreViewController {
     }
 
     @FXML
-    public void modifier()
+    public void modifier(ActionEvent event)
     {
         String titre = titreField.getText();
         String sousTitre = sousTitreField.getText();
@@ -55,6 +57,7 @@ public class ModifierLivreViewController {
         }
 
         Livres livres1 = new Livres(
+                livreSelectionner.getId(),
                 titre,
                 sousTitre,
                 auteur,
@@ -70,11 +73,14 @@ public class ModifierLivreViewController {
         GererLivreServiceDAO serviceDAO = new GererLivreServiceDAO();
         if (serviceDAO.modifierLivre(livres1))
         {
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.close();
             AlertHelper.AfficheInfo("Modification effectuer ","Vous venez de modofier avec success les information du livre");
         }
         else {
+            Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+            stage.close();
             AlertHelper.afficheError("Echec de l'opération"," Une erreur est survenue et a causé l'echec de l'opération");
-            return;
         }
     }
 

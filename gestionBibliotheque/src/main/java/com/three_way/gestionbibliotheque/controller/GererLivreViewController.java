@@ -72,7 +72,7 @@ public class GererLivreViewController {
             public void changed(ObservableValue<? extends Livres> observableValue, Livres livres, Livres t1) {
                if (t1 != null)
                {
-                   selectionLabel.setText("Livre selectionner:"+ t1.getTitre());
+                   selectionLabel.setText("Livre selectionner:  "+ t1.getTitre());
                }
                else {
                    selectionLabel.setText("Aucun livre selectionner.");
@@ -90,9 +90,13 @@ public class GererLivreViewController {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/three_way/gestionbibliotheque/ajouter-livre-view.fxml"));
             Scene scene = new Scene(loader.load());
             Stage stage = new Stage();
+
+            AjouterLivreViewController ajoutLivre = loader.getController();
+            ajoutLivre.setObservableListes(livres); // recuperer la observableListe pour mettre à jour
+
             stage.setTitle("Ajouter un livre");
             stage.setResizable(false);
-            stage.setAlwaysOnTop(true);
+            stage.setAlwaysOnTop(false);
             stage.setScene(scene);
             stage.show();
         }catch (Exception e)
@@ -118,7 +122,7 @@ public class GererLivreViewController {
                 Stage stage = new Stage();
                 stage.setTitle("Modifier le livre");
                 stage.setResizable(false);
-                stage.setAlwaysOnTop(true);
+                stage.setAlwaysOnTop(false);
                 stage.setScene(new Scene(root));
                 stage.show();
 
@@ -160,31 +164,43 @@ public class GererLivreViewController {
         List<Livres> livresList = livresTable.getSelectionModel().getSelectedItems();
         List<Integer> integerList = new ArrayList<>();
 
-        if (livresList !=null)
-        {
-            for (Livres livres1 : livresList)
-            {
-                if (livres1.getNombreExemplaire() == 0) integerList.add(livres1.getId());
-            }
-
-            if(AlertHelper.showConfirmation("Suppression","Voulez-vous vraiment supprimer les livre selectionner ?"))
-            {
-                if (serviceDAO.supprimerLivres(integerList))
-                {
-                    CategorieServiceDAO categorieServiceDAO = new CategorieServiceDAO();
-                    for (Livres live : livresList)
-                    {
-                        categorieServiceDAO.decrementNombreLivre(live.getNomCategorie());
-                    }
-                    AlertHelper.AfficheInfo("Success de la suppresion","Le livre à été supprimer de la bibliotheque");
-                }
-                else {
-                    AlertHelper.afficheError("Echec de la suppresion","Une erreur empeche la suppresion du livre");
-                }
-            }
-        } else {
-            AlertHelper.showWarning("Aucun element selectionner","Veuillez selectionné au moins  un élement");
+        // Vérifiez si la liste des livres sélectionnés est vide
+        if (livresList == null || livresList.isEmpty()) {
+            AlertHelper.showWarning("Aucun élément sélectionné", "Veuillez sélectionner au moins un élément.");
             return;
+        }
+
+        // Parcourez la liste pour ajouter les IDs des livres dont le nombre d'exemplaires est egale à 0
+        for (Livres livre : livresList) {
+            if (livre.getNombreExemplaire() == 0) {
+                integerList.add(livre.getId());
+            }
+        }
+
+        // Vérifiez s'il y a des livres à supprimer
+        if (integerList.isEmpty()) {
+            AlertHelper.showWarning("Aucun livre à supprimer", "Tous les livres sélectionnés ont des exemplaires disponibles.");
+            return;
+        }
+
+        // Demander confirmation avant de supprimer
+        if (AlertHelper.showConfirmation("Suppression", "Voulez-vous vraiment supprimer les livres sélectionnés ?")) {
+            if (serviceDAO.supprimerLivres(integerList)) {
+                CategorieServiceDAO categorieServiceDAO = new CategorieServiceDAO();
+                List<Livres> livreSupprimer = new ArrayList<>();
+                for (Livres livre : livresList) {
+                    if (integerList.contains(livre.getId()))
+                    {
+                        categorieServiceDAO.decrementNombreLivre(livre.getNomCategorie());
+                        livreSupprimer.add(livre);
+                    }
+                }
+                // mettre à jour le tableView
+                livres.removeAll(livreSupprimer);
+                AlertHelper.AfficheInfo("Succès de la suppression", "Les livres ont été supprimés de la bibliothèque.");
+            } else {
+                AlertHelper.afficheError("Échec de la suppression", "Une erreur empêche la suppression des livres.");
+            }
         }
     }
 
@@ -201,7 +217,7 @@ public class GererLivreViewController {
             infoLivreController.initialisation(livres11);
 
             Stage stage = new Stage();
-            stage.setAlwaysOnTop(true);// mettre toujours la page en prmier plan
+            stage.setAlwaysOnTop(false);// mettre toujours la page en prmier plan
             stage.setResizable(false); // refuser le redimensionnement
             stage.setScene(new Scene(root));
             stage.show();

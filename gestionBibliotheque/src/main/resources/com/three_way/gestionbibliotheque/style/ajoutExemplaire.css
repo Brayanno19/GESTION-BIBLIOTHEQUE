@@ -1,0 +1,50 @@
+.box_style{
+    -fx-background-color: #f4f5f4;
+    -fx-border:1 solide red;
+    -fx-border-radius: 10;
+    -fx-border-color: red;
+    -fx-padding: 20;
+}
+
+.label{
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #333;
+    -fx-text-shadow: 0 0 3px #ea7b7b;
+    -fx-text-align: center;
+}
+
+.combo-box{
+    -fx-background-color: #ffffff;
+    -fx-border-radius: 20px;
+    -fx-border-color: #ccc;
+}
+
+.text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #ccc;
+    -fx-border-radius: 20;
+    -fx-padding: 10;
+}
+
+.button {
+    -fx-background-color: #5cb85c; /* Couleur verte */
+    -fx-text-fill: white; /* Texte blanc */
+    -fx-font-weight: bold;
+    -fx-padding: 10 20;
+    -fx-border-radius: 15;
+}
+
+.bouton:hover {
+    -fx-background-color: #4cae4c; /* Couleur verte foncée au survol */
+}
+
+.bouton:pressed {
+    -fx-background-color: #449d44; /* Couleur verte encore plus foncée quand pressé */
+}
+
+/* Style pour HBox */
+.hbox {
+    -fx-alignment: center;
+    -fx-border-radius: 3;
+}

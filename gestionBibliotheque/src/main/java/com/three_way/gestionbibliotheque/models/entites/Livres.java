@@ -136,6 +136,19 @@ public class Livres {
         this.sousTitre = sousTitre;
         this.titre = titre;
     }
+    public Livres(int id,String titre, String sousTitre, String auteurPrincipale, String anneePublication, String editeur, String langue, int nombrePage,String nomCategorie, String resume,int nombreExemplaire) {
+        this.id=id;
+        this.titre = titre;
+        this.sousTitre = sousTitre;
+        this.auteurPrincipale = auteurPrincipale;
+        this.anneePublication = anneePublication;
+        this.editeur = editeur;
+        this.langue = langue;
+        this.nombrePage = nombrePage;
+        this.nomCategorie = nomCategorie;
+        this.resume = resume;
+        this.nombreExemplaire = nombreExemplaire;
+    }
 
     public Livres(){}
 

@@ -22,8 +22,25 @@ public class LoginViewController {
     private void initialize() {
         // Synchronise les deux champs à chaque modification
         passwordVisibleField.textProperty().bindBidirectional(passwordField.textProperty());
-    }
+        gestionToucheEntre(textFieldName);
+        gestionToucheEntre(passwordVisibleField);
 
+        passwordField.setOnKeyPressed(keyEvent -> {
+            if(keyEvent.getCode().toString().equals("ENTER")){
+                fonctionLogin(new ActionEvent(passwordField,null));
+            }
+        });
+
+    }
+    private void gestionToucheEntre(TextField textFieldName)
+    {
+        textFieldName.setOnKeyPressed(keyEvent -> {
+            if(keyEvent.getCode().toString().equals("ENTER"))
+            {
+                fonctionLogin(new ActionEvent(textFieldName,null));
+            }
+        });
+    }
     public void actionPasswordVisibility(ActionEvent event)
     {
         passwordVisible = !passwordVisible;

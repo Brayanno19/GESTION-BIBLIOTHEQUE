@@ -1,0 +1,74 @@
+/* Style général de l'AnchorPane */
+.anchor-pane {
+    -fx-background-color: #f5f5f5; /* Couleur de fond claire */
+}
+
+/* Style des VBox */
+.vbox {
+    -fx-padding: 10; /* Espacement interne */
+}
+
+/* Style des HBox */
+.hbox {
+    -fx-padding: 10; /* Espacement interne */
+    -fx-background-color: #fffffd; /* Fond blanc pour la zone de filtrage */
+    -fx-border-color: #cccccc; /* Bordure grise */
+    -fx-border-width: 1; /* Largeur de la bordure */
+    -fx-background-radius: 5; /* Coins arrondis */
+}
+
+/* Style des Labels */
+.label {
+    -fx-font-size: 14px; /* Taille de police */
+    -fx-text-fill: #333333; /* Couleur du texte */
+}
+
+/* Style des ComboBox */
+.combo-box {
+    -fx-pref-width: 150; /* Largeur préférée */
+    -fx-background-color: #ffffff; /* Fond blanc */
+    -fx-border-color: #ccacec; /* Bordure grise */
+    -fx-border-radius: 5; /* Coins arrondis */
+}
+
+/* Style des TextField */
+.text-field {
+    -fx-pref-width: 200; /* Largeur préférée */
+    -fx-background-color: #ffffff; /* Fond blanc */
+    -fx-border-color: #cccccc; /* Bordure grise */
+    -fx-border-radius: 5; /* Coins arrondis */
+}
+
+/* Style des Buttons */
+.button {
+    -fx-background-color: #007bff; /* Couleur bleu */
+    -fx-text-fill: white; /* Couleur du texte blanc */
+    -fx-font-size: 14px; /* Taille de police */
+    -fx-padding: 5 10; /* Espacement interne */
+    -fx-background-radius: 5; /* Coins arrondis */
+}
+
+.button:hover {
+    -fx-background-color: #0056b3; /* Couleur au survol plus foncée */
+}
+
+/* Style du TableView */
+.table-view {
+    -fx-background-color: #ffffff; /* Fond blanc */
+    -fx-border-color: #cccccc; /* Bordure grise */
+    -fx-border-radius: 5; /* Coins arrondis */
+}
+
+/* Style des colonnes du TableView */
+.table-view .column-header {
+    -fx-background-color: #007bff; /* Couleur bleu pour l'en-tête */
+    -fx-text-fill: white; /* Couleur du texte blanc dans l'en-tête */
+}
+
+.table-view .table-row-cell {
+    -fx-border-color: #cccccc; /* Bordure grise entre les lignes */
+}
+
+.table-view .table-row-cell:hover {
+    -fx-background-color: #e0e0e0; /* Couleur au survol d'une ligne */
+}

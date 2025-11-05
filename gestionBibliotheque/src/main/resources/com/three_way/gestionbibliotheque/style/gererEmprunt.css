@@ -1,0 +1,46 @@
+/* gereEmprunt.css */
+
+/* Titre principal */
+.title-label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #2C3E50;
+}
+
+/* Champ de recherche */
+.search-field {
+    -fx-pref-width: 250px;
+    -fx-padding: 6 10;
+    -fx-background-radius: 20;
+    -fx-border-radius: 20;
+    -fx-border-color: #B0BEC5;
+}
+
+/* Boutons arrondis */
+.rounded-button {
+    -fx-background-color: linear-gradient(to right, #2196F3, #1976D2);
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 25;
+    -fx-padding: 8 16;
+    -fx-cursor: hand;
+}
+
+.rounded-button:hover {
+    -fx-background-color: linear-gradient(to right, #42A5F5, #1E88E5);
+}
+
+/* TableView design */
+.table-view {
+    -fx-background-color: #FAFAFA;
+    -fx-border-color: #E0E0E0;
+    -fx-border-radius: 5;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #ECEFF1;
+}
+
+.table-view .table-row-cell:selected {
+    -fx-background-color: #BBDEFB;
+}

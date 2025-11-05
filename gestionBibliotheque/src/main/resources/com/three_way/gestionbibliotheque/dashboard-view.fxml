@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.*?>
 
 <?import java.lang.String?>
-<AnchorPane xmlns="http://javafx.com/javafx/23.0.1"
+<AnchorPane xmlns="http://javafx.com/javafx/24.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             fx:controller="com.three_way.gestionbibliotheque.controller.DashboardViewController"
             prefHeight="700.0" prefWidth="1000.0">
@@ -36,6 +36,15 @@
                                     <image>
                                         <Image url="@image/ouvrageIcon.jpg"/>
                                     </image>
+                                </ImageView>
+                            </graphic>
+                        </Button>
+
+
+                        <Button text="Rapport" onAction="#chargerPageRapport">
+                            <graphic>
+                                <ImageView fitWidth="16.0" fitHeight="16.0">
+                                    <Image url="@image/rapport.jpg"/>
                                 </ImageView>
                             </graphic>
                         </Button>
@@ -140,9 +149,10 @@
                         </MenuButton>
 
                         <!-- Quitter -->
-                        <MenuButton text="Quitter" style="-fx-pref-width: 220;">
+                        <MenuButton text="Quitter" style="-fx-pref-width: 220;" fx:id="logoutMenuButton">
                             <items>
-                                <MenuItem text="Fermer"/>
+                                <MenuItem text="Redemarrer"/>
+                                <MenuItem text="Fermer" fx:id="closeButton"/>
                             </items>
                         </MenuButton>
 
@@ -157,6 +167,13 @@
             <center>
                 <StackPane fx:id="mainContentPane" style="-fx-background-color: #ecf0f1;" BorderPane.alignment="CENTER"/>
             </center>
+
+            <bottom>
+                <HBox spacing="20" alignment="CENTER_LEFT" style="-fx-background-color: #1ed38b">
+                    <Label text="DEV : TCHIEDA - DONFACK - TSOPMO :::" style="-fx-font-size:18px; -fx-font-weigth:bold; -fx-text-fill:black; -fx-text-shadow:0px 0px 4px #2c3e50"/>
+                    <Label text="IAI CAMEROUN CENTRE TECHNOLOGIQUE PAUL BIYA" style="-fx-font-size:18px; -fx-font-weigth:bold; -fx-text-fill:black"/>
+                </HBox>
+            </bottom>
         </BorderPane>
     </children>
 </AnchorPane>

@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.three_way.gestionbibliotheque.controller.GererEmpruntViewController"
+            stylesheets="@style/gererEmprunt.css"
+            prefHeight="650.0" prefWidth="900">
+    <VBox spacing="10" AnchorPane.bottomAnchor="10" AnchorPane.rightAnchor="10"
+          AnchorPane.leftAnchor="10" AnchorPane.topAnchor="10">
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Label text="📚 Gestion des emprunts" styleClass="title-label"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <TextField fx:id="searchText" promptText="Rechercher un emprunt..." styleClass="search-field"/>
+            <Button fx:id="btnActualiser" text="↻ Actualiser" styleClass="rounded-button" onAction="#handleActualiser"/>
+        </HBox>
+
+        <!-- barre d'actions -->
+        <HBox spacing="10" alignment="CENTER_LEFT">
+            <Button fx:id="btnAjouter" text="➕ Ajouter un emprunt" onAction="#handleAjouter" styleClass="rounded-button"/>
+            <Button fx:id="btnRetour" text="✅ Valider retour" onAction="#handleValiderRetour" styleClass="rounded-button"/>
+            <Button fx:id="btnAnnuler" text="❌ Annuler emprunt" onAction="#handleAnnuler" styleClass="rounded-button"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="statusLabel" textFill="gray"/>
+        </HBox>
+
+        <!-- TableView des emprunts récents -->
+        <TableView fx:id="empruntTable" prefHeight="580">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="70"/>
+                <TableColumn fx:id="colMembre" text="Membre" prefWidth="140"/>
+                <TableColumn fx:id="colLivre" text="Livre" prefWidth="170"/>
+                <TableColumn fx:id="colDateEmprunt" text="Date d'emprunt" prefWidth="130"/>
+                <TableColumn fx:id="colDateRetourPrevu" text="Retour prévu" prefWidth="130"/>
+                <TableColumn fx:id="colDateRetourEffectif" text="Retour effectif" prefWidth="130"/>
+                <TableColumn fx:id="colStatut" text="Statut" prefWidth="100"/>
+            </columns>
+        </TableView>
+    </VBox>
+
+</AnchorPane>

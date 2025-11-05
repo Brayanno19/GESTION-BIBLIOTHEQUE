@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.lang.*?>
+<?import java.util.*?>
+<?import javafx.scene.*?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.collections.FXCollections?>
+<AnchorPane xmlns="http://javafx.com/javafx/24.0.1"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.three_way.gestionbibliotheque.controller.AjouterRapportViewController"
+            stylesheets="@style/ajouterLivre.css"
+            prefHeight="400.0" prefWidth="600.0">
+    <VBox spacing="10" styleClass="vbox" AnchorPane.topAnchor="20" AnchorPane.leftAnchor="20"
+        AnchorPane.rightAnchor="20" AnchorPane.bottomAnchor="20">
+        <Label text="Ajouter un Rapport" styleClass="label" />
+
+        <TextField fx:id="titreField" promptText="Titre du rapport *" styleClass="text-field"/>
+        <TextField fx:id="auteurField" promptText="Auteur" styleClass="text-field"/>
+        <TextField fx:id="moduleField" promptText="Module d'enseignement *" styleClass="text-field"/>
+        <TextField fx:id="noteField" promptText="Note du rapport" styleClass="text-field"/>
+        <ComboBox fx:id="NiveauComboBox" promptText="Sélectionner un niveau *" styleClass="combo-box">
+            <items>
+                <FXCollections fx:factory="observableArrayList">
+                    <String fx:value="L-I"/>
+                    <String fx:value="L-II"/>
+                    <String fx:value="L-III"/>
+                </FXCollections>
+            </items>
+        </ComboBox>
+
+        <HBox spacing="10" styleClass="hbox">
+            <Button text="Enregistrer" onAction="#ajouterRapport" styleClass="button"/>
+            <Button text="Annuler" onAction="#annuler" styleClass="button"/>
+        </HBox>
+        <padding>
+            <Insets top="20.0" bottom="20.0" left="20.0" right="20.0"/>
+        </padding>
+    </VBox>
+
+</AnchorPane>

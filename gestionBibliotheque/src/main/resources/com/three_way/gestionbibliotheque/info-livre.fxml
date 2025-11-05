@@ -56,15 +56,15 @@
 
             <Label text="Résumé:" GridPane.columnIndex="0" GridPane.rowIndex="7" styleClass="label-bold"/>
         </GridPane>
-
         <Label fx:id="resumeLabel" text="[Résumé du livre]" styleClass="resume-label" wrapText="true">
             <VBox.margin>
                 <Insets bottom="10.0" left="10.0" right="10.0" top="0.0"/>
             </VBox.margin>
         </Label>
-
         <Label text="Date d'ajout:" styleClass="date-ajout-label"/>
         <Label fx:id="dateAjoutLabel" text="[Date d'ajout]" styleClass="date-ajout-value"/>
+
+        <Button onAction="#sortir" text="Retour" alignment="CENTER"/>
     </VBox>
 
 </AnchorPane>

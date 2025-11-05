@@ -1,8 +1,11 @@
 package com.three_way.gestionbibliotheque.controller;
 
 import com.three_way.gestionbibliotheque.models.entites.Livres;
+import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.scene.Node;
 import javafx.scene.control.Label;
+import javafx.stage.Stage;
 
 public class InfoLivreController {
 
@@ -44,5 +47,11 @@ public class InfoLivreController {
         resumeLabel.setText(livres.getResume());
         dateAjoutLabel.setText(livres.getDateAjout());
         nombreExemplaireLabel.setText(String.valueOf(livres.getNombreExemplaire()));  // Convertit l'entier en String
+    }
+
+    @FXML
+    public void sortir(ActionEvent event){
+        Stage stage = (Stage) ((Node) event.getSource()).getScene().getWindow();
+        stage.close();
     }
 }

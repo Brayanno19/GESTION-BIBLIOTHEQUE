@@ -7,13 +7,13 @@
 <?import javafx.scene.layout.*?>
 
 <?import javafx.geometry.Insets?>
-<AnchorPane xmlns="http://javafx.com/javafx /24.0.1"
+<AnchorPane xmlns="http://javafx.com/javafx/24.0.1"
             xmlns:fx="http://javafx.com/fxml/1"
             stylesheets="@style/ajouterLivre.css"
             fx:controller="com.three_way.gestionbibliotheque.controller.AjouterCategorieViewController"
             prefHeight="200.0" prefWidth="400.0">
     <VBox spacing="10" styleClass="vbox">
-        <Label text="Ajouter un Livre" styleClass="label" />
+        <Label text="Ajouter une categorie" styleClass="label" />
 
         <TextField fx:id="nonCategorie" promptText="Nom de la categorie" styleClass="text-field"/>
         <TextArea fx:id="descriptionField" promptText="Description" prefHeight="80" styleClass="text-area"/>
@@ -27,5 +27,4 @@
             <Insets top="20.0" bottom="20.0" left="20.0" right="20.0"/>
         </padding>
     </VBox>
-
 </AnchorPane>

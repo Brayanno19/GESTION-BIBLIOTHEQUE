@@ -23,6 +23,8 @@ public class NavigationHelper {
             // Met à jour la scène et le titre
             stage.setScene(scene);
             stage.setTitle(titre);
+            stage.setMinHeight(800);
+            stage.setMinWidth(800);
             stage.show();
         }catch(IOException e) {
             System.err.println("Erreur lors du changement de la page");

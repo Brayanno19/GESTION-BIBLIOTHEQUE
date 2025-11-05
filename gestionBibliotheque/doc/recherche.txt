@@ -1,0 +1,29 @@
+ --- > ScheduledExecutorService : est une interface qui étend ExecutorService et permet de planifier l'exécution de tâches à des moments spécifiques ou après un certain délai.
+    • Planification : Vous pouvez planifier une tâche pour qu'elle soit exécutée après un certain délai ou à intervalles réguliers.
+    • Gestion des threads : Il gère un pool de threads, ce qui signifie que vous n'avez pas à vous soucier de la création et de la gestion des threads manuellement.
+    • Flexibilité : Vous pouvez exécuter des tâches uniques ou répétées, et vous pouvez spécifier des délais et des périodes d'attente.
+
+ --- > ScheduledFuture<?> :
+    Le ScheduledFuture est une interface qui représente le résultat d'une tâche planifiée. Il étend l'interface Future, ce qui signifie qu'il peut être utilisé pour vérifier si la tâche est terminée,
+    annuler la tâche ou obtenir le résultat de la tâche (si elle a produit un résultat).
+    • Résultat d'une tâche : Si la tâche planifiée renvoie un résultat, vous pouvez l'obtenir via le ScheduledFuture.
+    • Annulation : Vous pouvez annuler la tâche si elle n'a pas encore été exécutée.
+    • Vérification de l'état : Vous pouvez vérifier si la tâche a été terminée, annulée ou si elle est encore en cours d'exécution.
+
+ En résumé, ScheduledExecutorService et ScheduledFuture sont des outils puissants pour gérer l'exécution asynchrone et planifiée des tâches en Java.
+ Ils permettent de simplifier la gestion des threads et d'améliorer la réactivité des applications JavaFX.
+
+Task<List<Exemplaires>> :
+
+ --- > ExecutorService :
+    c'est un gestionnaire de thread.
+    Il permet d'effectuer des opération de longue durée dans un thread différent de celuide javaFx(JavaFX Application Thread)
+
+ --- > Future<?> runningTask:
+    'Future' est une réference vers une tache asynchrone encore ou terminé
+
+    Elle permet :
+        Annuler la tâche précédente si une nouvelle saisie est détectée.
+
+ --- > Platform.runLater(() -> afficherResultatsRecherche(resultats)); :
+    C’est une méthode spéciale de JavaFX qui permet d’exécuter un bloc de code dans le thread de l’interface utilisateur.

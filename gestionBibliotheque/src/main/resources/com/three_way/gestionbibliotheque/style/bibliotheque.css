@@ -1,6 +1,6 @@
 /* Appliquer le fond de l'application via StackPane */
 #rootPane {
-    -fx-background-image: url("../image/bg1.jpg");
+    -fx-background-image: url("../image/bibliotheque_001.png");
     -fx-background-repeat: stretch;
     -fx-background-size: cover;
     -fx-background-position: center center;

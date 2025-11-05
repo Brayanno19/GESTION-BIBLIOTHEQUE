@@ -77,18 +77,31 @@ public class InitDB {
             """);
 
             // Table Categories
-            stmt.executeUpdate("""
+           /* stmt.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS categories (
                     categorie_id INTEGER PRIMARY KEY AUTOINCREMENT,
                     nom_categorie TEXT NOT NULL,
                     description_categorie TEXT,
                     nombre_livres REAL DEFAULT 0
                 );
+            """);*/
+            // Étape 1: Créer une nouvelle table avec la contrainte UNIQUE
+            stmt.executeUpdate("""
+                CREATE TABLE IF NOT EXISTS categories (
+                    categorie_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    nom_categorie TEXT NOT NULL UNIQUE, -- Ajout de la contrainte UNIQUE
+                    description_categorie TEXT,
+                    nombre_livres REAL DEFAULT 0
+                );
             """);
-            modifierTable(stmt,"ALTER TABLE categories MODIFY COLUMN nom_categorie TEXT NOT NULL UNIQUE;");
+            // Étape 3: Supprimer l'ancienne table
+           // stmt.executeUpdate("DROP TABLE categories;");
+
+            // Étape 4: Renommer la nouvelle table pour qu'elle ait le nom de l'ancienne table
+           // stmt.executeUpdate("ALTER TABLE categories_nouveau RENAME TO categories;");
 
             // Table Livres
-            stmt.executeUpdate("""
+            /*stmt.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS livres (
                     livre_id INTEGER PRIMARY KEY AUTOINCREMENT,
                     titre TEXT NOT NULL,
@@ -105,10 +118,31 @@ public class InitDB {
                     nombre_exemplaires REAL,
                     FOREIGN KEY(id_categorie) REFERENCES categories(categorie_id)
                 );
+            """);*/
+
+            // Étape 1: Créer une nouvelle table avec la structure modifiée
+            stmt.executeUpdate("""
+                CREATE TABLE IF NOT EXISTS livres (
+                    livre_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    titre TEXT NOT NULL,
+                    sous_titre TEXT,
+                    auteur_principal TEXT,
+                    annee_publication INTEGER,
+                    editeur TEXT,
+                    langue TEXT,
+                    nombre_pages INTEGER,
+                    resume TEXT,
+                    nom_categorie TEXT,
+                    date_ajout_catalogue DATETIME DEFAULT CURRENT_TIMESTAMP,
+                    nombre_exemplaires REAL
+                );
             """);
-            modifierTable(stmt,"ALTER TABLE livres DROP COLUMN isbn;");
-            modifierTable(stmt,"ALTER TABLE livres DROP COLUMN id_categorie;");
-            modifierTable(stmt,"ALTER TABLE livres ADD COLUMN nom_categorie TEXT;");
+            // Étape 3: Supprimer l'ancienne table
+            //stmt.executeUpdate("DROP TABLE livres;");
+
+            // Étape 4: Renommer la nouvelle table pour qu'elle ait le nom de l'ancienne table
+           // stmt.executeUpdate("ALTER TABLE livres_nouveau RENAME TO livres;");
+
 
             // Table Exemplaires
             stmt.executeUpdate("""
@@ -122,11 +156,24 @@ public class InitDB {
                 );
             """);
 
+            // Table Rapport
+            stmt.executeUpdate("""
+                CREATE TABLE IF NOT EXISTS rapports (
+                    rapport_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    niveau TEXT CHECK(niveau IN ('L-I','L-II','L-III')),
+                    titre TEXT,
+                    auteur TEXT,
+                    module TEXT,
+                    date_Soumission DATE DEFAULT CURRENTS_TIMESTAMP,
+                    note_rapport REAL
+                    );
+            """);
+
             // Table Emprunts
             stmt.executeUpdate("""
                 CREATE TABLE IF NOT EXISTS emprunts (
                     emprunt_id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    id_membre INTEGER NOT NULL,
+                    user_name TEXT NOT NULL,
                     id_exemplaire INTEGER NOT NULL,
                     date_emprunt DATETIME DEFAULT CURRENT_TIMESTAMP,
                     date_retour_prevue DATE,
@@ -138,6 +185,7 @@ public class InitDB {
                     amende_encourue REAL DEFAULT 0,
                     amende_payee REAL DEFAULT 0,
                     date_paiement_amende TEXT,
+                    statut ENUM('en cour','retourner') DEFAULT 'en cour',
                     FOREIGN KEY(id_membre) REFERENCES membres(membre_id),
                     FOREIGN KEY(id_exemplaire) REFERENCES exemplaires(exemplaire_id),
                     FOREIGN KEY(id_bibliothecaire_emprunt) REFERENCES bibliothecaires(bibliothecaire_id),

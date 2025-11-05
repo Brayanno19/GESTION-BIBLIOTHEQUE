@@ -15,7 +15,7 @@ public class GererLivreServiceDAO implements GererLivreInterfaceDAO {
     private final String COLUMN_ID = "livre_id";
     private final String COLUMN_TITRE = "titre";
     private final String COLUMN_SOUS_TITRE = "sous_titre";
-    private final String COLUMN_AUTEUR = "auteur_principale";
+    private final String COLUMN_AUTEUR = "auteur_principal";
     private final String COLUMN_ANNEE_PUBLICATION = "annee_publication";
     private final String COLUMN_EDITEUR = "editeur";
     private final String COLUMN_LANGUE ="langue";
@@ -27,11 +27,11 @@ public class GererLivreServiceDAO implements GererLivreInterfaceDAO {
 
 
     @Override
-    public boolean ajouterLivre(Livres livres) {
+    public int ajouterLivre(Livres livres) {
         String sql = "INSERT INTO livres("+COLUMN_TITRE+", "+COLUMN_SOUS_TITRE+", "+COLUMN_AUTEUR+", "+COLUMN_ANNEE_PUBLICATION+", "+
-                ", "+COLUMN_EDITEUR+", "+COLUMN_LANGUE+","+COLUMN_NOMBRE_PAGES+", "+COLUMN_RESUME+", "+COLUMN_NOM_CATEGORIE+", "+COLUMN_NOMBRE_EXEMPLAIRES+") "+
-                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)";
-
+                COLUMN_EDITEUR+", "+COLUMN_LANGUE+", "+COLUMN_NOMBRE_PAGES+", "+COLUMN_RESUME+", "+COLUMN_NOM_CATEGORIE+", "+COLUMN_NOMBRE_EXEMPLAIRES+") "+
+                "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)";
+        int newId=-1;
         try(Connection connection = DataBase.getConnection();
             PreparedStatement pstmt = connection.prepareStatement(sql)) {
             pstmt.setString(1,livres.getTitre());
@@ -45,13 +45,16 @@ public class GererLivreServiceDAO implements GererLivreInterfaceDAO {
             pstmt.setString(9,livres.getNomCategorie());
             pstmt.setInt(10,livres.getNombreExemplaire());
 
-            return pstmt.executeUpdate() > 0;
+            if(pstmt.executeUpdate() > 0){
+                ResultSet rs = pstmt.getGeneratedKeys();
+                if (rs.next()) newId=rs.getInt(1);
+            }
         }catch (Exception e)
         {
             System.err.println("Erreur lors de l'ajout du livre");
             e.printStackTrace();
-            return false;
         }
+        return newId;
     }
 
     @Override
@@ -169,7 +172,33 @@ public class GererLivreServiceDAO implements GererLivreInterfaceDAO {
 
     @Override
     public Livres getLivre(int idLivre) {
-        return null;
+        String sql = "SELECT * FROM livres WHERE "+COLUMN_ID+"=?";
+        try (Connection connection = DataBase.getConnection();
+             PreparedStatement pstmt = connection.prepareStatement(sql)){
+            pstmt.setInt(1,idLivre);
+
+            ResultSet resultSet = pstmt.executeQuery();
+            if (resultSet.next())
+            {
+                return new Livres(
+                        resultSet.getInt(COLUMN_ID),
+                        resultSet.getInt(COLUMN_NOMBRE_EXEMPLAIRES),
+                        resultSet.getString("date_ajout_catalogue"),
+                        resultSet.getString(COLUMN_RESUME),
+                        resultSet.getInt(COLUMN_NOMBRE_PAGES),
+                        resultSet.getString(COLUMN_LANGUE),
+                        resultSet.getString(COLUMN_EDITEUR),
+                        resultSet.getString(COLUMN_ANNEE_PUBLICATION),
+                        resultSet.getString(COLUMN_AUTEUR),
+                        resultSet.getString(COLUMN_SOUS_TITRE),
+                        resultSet.getString(COLUMN_TITRE)
+                );
+            }
+            return null;
+        }catch (Exception e)
+        {
+            return null;
+        }
     }
 
     @Override
@@ -216,18 +245,83 @@ public class GererLivreServiceDAO implements GererLivreInterfaceDAO {
             }
         }catch (Exception e)
         {
-
+            e.printStackTrace();
         }
         return livresList;
     }
 
     @Override
     public void incrementationNombreExemplaire(int idLivre) {
-
+        String sql = " UPDATE livres SET "+ COLUMN_NOMBRE_EXEMPLAIRES+"= " + COLUMN_NOMBRE_EXEMPLAIRES+"+1"+
+                " WHERE "+COLUMN_ID +"=?";
+        try(Connection connection = DataBase.getConnection();
+            PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setInt(1,idLivre);
+            pstmt.executeUpdate();
+        }catch (Exception e){
+            e.printStackTrace();
+        }
     }
 
     @Override
     public void decrementNombreExemplaire(int idLivre) {
+        String sql = " UPDATE livres SET "+ COLUMN_NOMBRE_EXEMPLAIRES+"= " + COLUMN_NOMBRE_EXEMPLAIRES+"-1"+
+                " WHERE "+COLUMN_ID +"=?";
+        try(Connection connection = DataBase.getConnection();
+            PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setInt(1,idLivre);
+            pstmt.executeUpdate();
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+    }
 
+    @Override
+    public List<String> getNameIdLivres() {
+        String sql = "SELECT "+COLUMN_ID+" ,"+COLUMN_TITRE+" FROM livres";
+        List<String> stringList = new ArrayList<>();
+
+        try(Connection connection = DataBase.getConnection();
+            PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            ResultSet resultSet = pstmt.executeQuery();
+
+            while (resultSet.next())
+            {
+                stringList.add(new StringBuilder(resultSet.getInt(COLUMN_ID)+" "+resultSet.getString(COLUMN_TITRE)).toString());
+            }
+            return stringList;
+        }catch (Exception e){
+            e.printStackTrace();
+            return List.of();
+        }
+    }
+
+    public String getNameLivre(int idLivre) throws Exception{
+        String sql = "SELECT "+ COLUMN_TITRE +" FROM livres WHERE "+ COLUMN_ID + "=?";
+
+        try(Connection connection = DataBase.getConnection();
+            PreparedStatement pstmt = connection.prepareStatement(sql)) {
+            pstmt.setInt(1,idLivre);
+            ResultSet resultSet = pstmt.executeQuery();
+            if (resultSet.next()){
+                return resultSet.getString(COLUMN_TITRE);
+            }
+            return "";
+        }catch (Exception e){
+            e.printStackTrace();
+            return "";
+        }
+    }
+
+    public List<String> getNameLivres(List<Integer> integerList){
+        List<String> stringList = new ArrayList<>();
+        try {
+            for(int id : integerList){
+                stringList.add(getNameLivre(id));
+            }
+        }catch (Exception e){
+            e.printStackTrace();
+        }
+        return stringList;
     }
 }
